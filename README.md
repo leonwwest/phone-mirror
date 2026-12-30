@@ -1,9 +1,9 @@
-# Spiegel
+# Phone Mirror
 
 See and control your own iPhone in a window on your Mac, over Wi-Fi or USB. Made for the EU, where Apple's
 iPhone Mirroring is not available. Native Swift, no extra app on the phone.
 
-<img src="docs/screenshot.png" width="260" alt="Spiegel window with the built-in simulated phone">
+<img src="docs/screenshot.png" width="260" alt="Phone Mirror window with the built-in simulated phone">
 
 *(The picture shows the built-in demo phone.)*
 
@@ -23,15 +23,15 @@ Tested only with Xcode 27.3, macOS 27.3 and an iPhone 17 Pro Max on iOS 27.3.
 ## Build and start
 
 ```bash
-git clone https://github.com/leonwwest/spiegel.git
-cd spiegel
+git clone https://github.com/leonwwest/phone-mirror.git
+cd phone-mirror
 ./build.sh
-cp -R build/Spiegel.app /Applications/
-open /Applications/Spiegel.app
+cp -R "build/Phone Mirror.app" /Applications/
+open "/Applications/Phone Mirror.app"
 ```
 
-After that, start **Spiegel** from Spotlight or the Applications folder. With several iPhones, choose one:
-`open /Applications/Spiegel.app --args --device <UDID>`.
+After that, start **Phone Mirror** from Spotlight or the Applications folder. With several iPhones, choose one:
+`open "/Applications/Phone Mirror.app" --args --device <UDID>`.
 
 ## Controls
 
@@ -54,7 +54,7 @@ Move the mouse to the top edge of the phone to show the bar with the window butt
 
 ## For developers
 
-Run `build/Spiegel.app/Contents/MacOS/Spiegel` with:
+Run `build/Phone\ Mirror.app/Contents/MacOS/PhoneMirror` with:
 
 - `--demo`: simulated phone, no device needed
 - `--selftest`: checks clicks and the latency meter against the simulated phone
@@ -63,7 +63,7 @@ Run `build/Spiegel.app/Contents/MacOS/Spiegel` with:
 
 ## Kurz auf Deutsch
 
-Spiegel zeigt dein iPhone in einem Fenster auf dem Mac und lässt sich mit Maus und Trackpad bedienen, auch in der EU.
+Phone Mirror zeigt dein iPhone in einem Fenster auf dem Mac und lässt sich mit Maus und Trackpad bedienen, auch in der EU.
 Du brauchst Xcode 27, iOS 27, den Entwicklermodus auf dem iPhone und eine einmalige Kopplung mit Xcode. Danach die
 Befehle unter „Build and start“ ausführen.
 

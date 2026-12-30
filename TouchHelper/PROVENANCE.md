@@ -88,7 +88,7 @@ services: the live canary `NativeMirrorLiveTests` is the tripwire.
 line; the helper needs none of it), `video_stream.*`, the rest of `mirror.m` listed above,
 `Experiments/`, `Formula/`, docs.
 
-## Changed in Spiegel (2026-12-30)
+## Changed in Phone Mirror (2026-12-30)
 
 - `fastinput_main.m`: added the `digi down|move|up <x> <y>` verb (the `edge` call without an edge), for measuring.
-- `AQNativeMirrorSession.m`: optional value dump (`SPIEGEL_DUMP`), `video` tuning target, optional packet relay for measuring.
+- `AQNativeMirrorSession.m`: optional value dump (`PHONEMIRROR_DUMP`), `video` tuning target, optional packet relay for measuring.

@@ -394,7 +394,7 @@ static BOOL AQInstallQueueHook(void) {
     if (!initOpts) AQFAIL(AQNativeMirrorErrorStream, "generateInitOptions: %@", ae);
     id video = nil;
     @try { video = [cfg valueForKey:@"video"]; } @catch (NSException *x) {}
-    if (getenv("SPIEGEL_DUMP")) {   // Spiegel: ausgehandelte Werte zeigen
+    if (getenv("PHONEMIRROR_DUMP")) {   // Phone Mirror: ausgehandelte Werte zeigen
         for (NSString *k in @[@"jitterBufferMode", @"fixedJitterBufferSize", @"rateAdaptationEnabled", @"rtxEnabled", @"accessNetworkType"])
             @try { fprintf(stderr, "[cfg] %s = %s\n", k.UTF8String, [[cfg valueForKey:k] description].UTF8String); } @catch (NSException *x) {}
         for (NSString *k in @[@"latencySensitiveModeEnabled", @"framerate", @"videoStreamMode", @"videoResolution", @"rxCodecType", @"rxMaxBitrate", @"rxMinBitrate", @"txMaxBitrate", @"ltrpEnabled", @"fecEnabled", @"tilesPerFrame", @"keyFrameInterval"])
@@ -443,7 +443,7 @@ static BOOL AQInstallQueueHook(void) {
     return nil;
 }
 
-// Spiegel (Messung): schaltet ein lokales Socket-Paar zwischen iPhone und Stream und liest nur die RTP-Köpfe mit.
+// Phone Mirror (Messung): schaltet ein lokales Socket-Paar zwischen iPhone und Stream und liest nur die RTP-Köpfe mit.
 - (int)relayedSocketFor:(int)phone {
     int fd[2]; struct sockaddr_in6 a[2]; int size = 1 << 20;
     for (int i = 0; i < 2; i++) {

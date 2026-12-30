@@ -35,7 +35,7 @@ typedef NS_ENUM(NSInteger, AQNativeMirrorErrorCode) {
 /// of the frame that holds the screen (the encoder pads the rest; top-left
 /// origin, pixels). Latest only: a slow handler skips frames, it never queues them.
 @property (atomic, copy, nullable) void (^frameHandler)(CVPixelBufferRef frame, CGRect contentRect);
-/// Spiegel (Messung): meldet jedes ankommende RTP-Paket, bevor der Stream es sieht. Nur wenn gesetzt,
+/// Phone Mirror (Messung): meldet jedes ankommende RTP-Paket, bevor der Stream es sieht. Nur wenn gesetzt,
 /// laufen die Pakete über ein lokales Socket-Paar.
 @property (atomic, copy, nullable) void (^packetHandler)(uint32_t timestamp, NSInteger bytes, BOOL lastOfFrame);
 /// Called once, on the same queue, when a started stream fails or stalls.

@@ -68,7 +68,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.isOpaque = false; window.backgroundColor = .clear; window.hasShadow = true
         window.isMovableByWindowBackground = true
         window.isReleasedWhenClosed = false
-        window.title = "Spiegel"; window.delegate = self
+        window.title = "Phone Mirror"; window.delegate = self
         let root = NSView(frame: CGRect(origin: .zero, size: size))
         body.wantsLayer = true
         body.layer?.backgroundColor = NSColor.black.cgColor; body.layer?.cornerCurve = .continuous
@@ -177,7 +177,7 @@ signal(SIGPIPE, SIG_IGN)
 let app = NSApplication.shared
 app.setActivationPolicy(.regular)
 let menu = NSMenu(), item = NSMenuItem(), sub = NSMenu()
-sub.addItem(withTitle: "Spiegel beenden", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+sub.addItem(withTitle: "Phone Mirror beenden", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 let delegate = AppDelegate()
 for (title, action, key) in [("Home-Bildschirm", #selector(AppDelegate.home), "1"), ("App-Umschalter", #selector(AppDelegate.appSwitcher), "2"),
     ("Originalgröße", #selector(AppDelegate.actualSize), "0"), ("Größer", #selector(AppDelegate.larger), "+"), ("Kleiner", #selector(AppDelegate.smaller), "-")] {

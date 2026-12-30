@@ -10,8 +10,8 @@ final class PhoneLink: VideoSource, TouchSink {
     var onStatus: ((String) -> Void)?
     var onPacket: ((UInt32, Int, Bool) -> Void)?
     private let wanted: String?
-    private let queue = DispatchQueue(label: "spiegel.link")
-    private let touchQueue = DispatchQueue(label: "spiegel.touch")
+    private let queue = DispatchQueue(label: "phonemirror.link")
+    private let touchQueue = DispatchQueue(label: "phonemirror.touch")
     private var session: AQNativeMirrorSession?
     private var lease: Process?
     private var helper: Process?
@@ -73,7 +73,7 @@ final class PhoneLink: VideoSource, TouchSink {
     }
 
     private func devicectl(_ args: [String]) throws -> [String: Any] {
-        let out = FileManager.default.temporaryDirectory.appendingPathComponent("spiegel-\(UUID().uuidString).json")
+        let out = FileManager.default.temporaryDirectory.appendingPathComponent("phonemirror-\(UUID().uuidString).json")
         defer { try? FileManager.default.removeItem(at: out) }
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
@@ -102,7 +102,7 @@ final class PhoneLink: VideoSource, TouchSink {
     private func startLease(_ id: String) {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
-        p.arguments = ["devicectl", "device", "notification", "observe", "--device", id, "--name", "spiegel-\(UUID().uuidString)",
+        p.arguments = ["devicectl", "device", "notification", "observe", "--device", id, "--name", "phonemirror-\(UUID().uuidString)",
                        "--session-timeout", "300", "--timeout", "305", "--quiet"]
         p.standardOutput = FileHandle.nullDevice; p.standardError = FileHandle.nullDevice
         guard (try? p.run()) != nil else { return }
