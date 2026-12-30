@@ -6,7 +6,7 @@ final class USBCaptureSource: NSObject, VideoSource, AVCaptureVideoDataOutputSam
     var onFrame: ((CVPixelBuffer, CGRect) -> Void)?
     var onStatus: ((String) -> Void)?
     private let session = AVCaptureSession()
-    private let queue = DispatchQueue(label: "spiegel.usb")
+    private let queue = DispatchQueue(label: "phonemirror.usb")
     private var observer: NSObjectProtocol?
     private var attached = false
 

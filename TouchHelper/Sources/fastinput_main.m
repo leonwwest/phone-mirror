@@ -255,7 +255,7 @@ int main(int argc, const char *argv[]) {
             double x = 0, y = 0, hold = 0;
             if (strcmp(line, "ping") == 0) { puts("ok"); continue; }
             if (strcmp(line, "quit") == 0) { puts("ok"); break; }
-            /* Spiegel: "digi" sends the same event without an edge (0), i.e. an ordinary touch over this connection. */
+            /* Phone Mirror: "digi" sends the same event without an edge (0), i.e. an ordinary touch over this connection. */
             if (strncmp(line, "edge ", 5) == 0 || strncmp(line, "digi ", 5) == 0) {
                 char phase[8] = {0};
                 if (sscanf(line + 5, "%7s %lf %lf", phase, &x, &y) != 3 || !in_unit(x) || !in_unit(y)) { puts("err 2 bad command"); continue; }

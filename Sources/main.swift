@@ -14,6 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let bar = HoverBar()
     let body = NSView()
     var hoverTimer: Timer?
+    let floatingItem = NSMenuItem(title: "Immer im Vordergrund", action: #selector(toggleFloating), keyEquivalent: "t")
     var window: PhoneWindow!
     var view: PhoneView!
     var source: VideoSource!
@@ -68,7 +69,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.isOpaque = false; window.backgroundColor = .clear; window.hasShadow = true
         window.isMovableByWindowBackground = true
         window.isReleasedWhenClosed = false
-        window.title = "Spiegel"; window.delegate = self
+        window.title = "Phone Mirror"; window.delegate = self
+        applyFloating()
         let root = NSView(frame: CGRect(origin: .zero, size: size))
         body.wantsLayer = true
         body.layer?.backgroundColor = NSColor.black.cgColor; body.layer?.cornerCurve = .continuous
@@ -104,6 +106,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if args.contains("--selftest") { DispatchQueue.global().asyncAfter(deadline: .now() + 1) { self.selftest() } }
         if args.contains("--measure") { DispatchQueue.global().async { self.measure() } }
     }
+
+    // Schwebt über anderen Apps, auf allen Schreibtischen und neben Vollbild-Apps; der Stage Manager räumt es nicht weg.
+    var floating: Bool { UserDefaults.standard.object(forKey: "floating") as? Bool ?? true }
+    func applyFloating() {
+        window.level = floating ? .floating : .normal
+        window.collectionBehavior = floating ? [.canJoinAllSpaces, .fullScreenAuxiliary, .canJoinAllApplications] : []
+        floatingItem.state = floating ? .on : .off
+    }
+    @objc func toggleFloating() { UserDefaults.standard.set(!floating, forKey: "floating"); applyFloating() }
 
     func windowSize(phoneWidth w: CGFloat) -> CGSize {
         CGSize(width: w + 2 * bezel, height: w / ratio + 2 * bezel + gap + HoverBar.height)
@@ -177,12 +188,14 @@ signal(SIGPIPE, SIG_IGN)
 let app = NSApplication.shared
 app.setActivationPolicy(.regular)
 let menu = NSMenu(), item = NSMenuItem(), sub = NSMenu()
-sub.addItem(withTitle: "Spiegel beenden", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+sub.addItem(withTitle: "Phone Mirror beenden", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 let delegate = AppDelegate()
 for (title, action, key) in [("Home-Bildschirm", #selector(AppDelegate.home), "1"), ("App-Umschalter", #selector(AppDelegate.appSwitcher), "2"),
     ("Originalgröße", #selector(AppDelegate.actualSize), "0"), ("Größer", #selector(AppDelegate.larger), "+"), ("Kleiner", #selector(AppDelegate.smaller), "-")] {
     sub.addItem(withTitle: title, action: action, keyEquivalent: key).target = delegate
 }
+delegate.floatingItem.target = delegate
+sub.addItem(delegate.floatingItem)
 item.submenu = sub; menu.addItem(item); app.mainMenu = menu
 app.delegate = delegate
 app.run()

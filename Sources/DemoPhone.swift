@@ -9,7 +9,7 @@ final class DemoPhone: VideoSource, TouchSink {
     var onStatus: ((String) -> Void)?
     let delayMs: Double
     private(set) var log: [(TouchPhase, CGPoint)] = []
-    private let queue = DispatchQueue(label: "spiegel.demo")
+    private let queue = DispatchQueue(label: "phonemirror.demo")
     private var timer: DispatchSourceTimer?
     private var finger: CGPoint?
     private let size = CGSize(width: 660, height: 1434)
