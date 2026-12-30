@@ -42,6 +42,7 @@ After that, start **Phone Mirror** from Spotlight or the Applications folder. Wi
 | ⌘1 | Home |
 | ⌘2 | App Switcher |
 | ⌘+ / ⌘− / ⌘0 | Window size |
+| ⌘T | Keep the window above other apps on or off (on by default) |
 
 Move the mouse to the top edge of the phone to show the bar with the window buttons, Home and App Switcher.
 
